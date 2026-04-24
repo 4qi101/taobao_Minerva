@@ -11,11 +11,13 @@ import {
   Settings,
   Headphones,
   ShieldCheck,
+  LogOut,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { orders, orderStatuses } from "@/data/orders";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import Header from "@/components/layout/Header";
 import BottomNav from "@/components/layout/BottomNav";
 
@@ -29,6 +31,7 @@ const statusIcons: Record<string, React.ComponentType<{ className?: string }>> =
 export default function Profile() {
   const navigate = useNavigate();
   const { totalItems } = useCart();
+  const { user, logout } = useAuth();
 
   const orderCounts = orderStatuses.reduce(
     (acc, status) => {
@@ -53,20 +56,29 @@ export default function Profile() {
 
       {/* User Card */}
       <div className="bg-gradient-to-r from-[#FF4D00] to-[#FF6B35] px-4 pt-6 pb-8 rounded-b-3xl">
-        <div className="flex items-center gap-3">
-          <Avatar className="w-16 h-16 border-2 border-white/30">
-            <AvatarImage src="https://picsum.photos/seed/myavatar/100/100" />
-            <AvatarFallback className="bg-white text-[#FF4D00]">用</AvatarFallback>
-          </Avatar>
-          <div className="text-white">
-            <div className="font-bold text-lg">淘气小星星</div>
-            <div className="flex items-center gap-1 mt-1">
-              <span className="bg-[#FFB800] text-[10px] text-white px-1.5 py-0.5 rounded-full font-medium">
-                VIP3
-              </span>
-              <span className="text-white/80 text-xs">会员积分 2680</span>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Avatar className="w-16 h-16 border-2 border-white/30">
+              <AvatarImage src={user?.avatar} />
+              <AvatarFallback className="bg-white text-[#FF4D00]">{user?.username?.[0] ?? "用"}</AvatarFallback>
+            </Avatar>
+            <div className="text-white">
+              <div className="font-bold text-lg">{user?.username}</div>
+              <div className="flex items-center gap-1 mt-1">
+                <span className="bg-[#FFB800] text-[10px] text-white px-1.5 py-0.5 rounded-full font-medium">
+                  VIP{user?.vipLevel}
+                </span>
+                <span className="text-white/80 text-xs">会员积分 {user?.points?.toLocaleString()}</span>
+              </div>
             </div>
           </div>
+          <button
+            onClick={() => { logout(); navigate("/login"); }}
+            className="flex items-center gap-1 text-white/70 hover:text-white text-xs transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+            退出
+          </button>
         </div>
       </div>
 
@@ -105,7 +117,7 @@ export default function Profile() {
         <div className="bg-white rounded-xl p-4">
           <div className="grid grid-cols-4 gap-2 text-center">
             <div>
-              <div className="text-base font-bold text-gray-800">2,680</div>
+              <div className="text-base font-bold text-gray-800">{user?.points?.toLocaleString() ?? "0"}</div>
               <div className="text-[10px] text-gray-400 mt-0.5">积分</div>
             </div>
             <div>
