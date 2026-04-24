@@ -1,20 +1,23 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Header from "@/components/layout/Header";
+import BottomNav from "@/components/layout/BottomNav";
+import BannerCarousel from "@/components/home/BannerCarousel";
+import CategoryGrid from "@/components/home/CategoryGrid";
+import FlashSale from "@/components/home/FlashSale";
+import ProductGrid from "@/components/home/ProductGrid";
 
-import { MadeWithDyad } from "@/components/made-with-dyad";
-
-const Index = () => {
+export default function Index() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">
-          Start building your amazing Minerva project here!
-        </p>
+    <div className="min-h-screen bg-[#F5F5F5] pb-16">
+      <Header />
+      <div className="max-w-lg mx-auto px-3 space-y-3 pt-3">
+        <BannerCarousel />
+        <div className="bg-white rounded-xl px-3">
+          <CategoryGrid />
+        </div>
+        <FlashSale />
+        <ProductGrid />
       </div>
-      <MadeWithDyad />
+      <BottomNav />
     </div>
   );
-};
-
-export default Index;
-
+}
